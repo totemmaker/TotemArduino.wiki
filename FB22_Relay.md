@@ -2,16 +2,17 @@
 Module: Relay  
 Detail: 2 channels relay module to control high power electronics.
 
-### Channels
+# Channels
 * **RelayA**  
 * **RelayB**  
 
 # API
+X - channel letter (A or B)
 ## RelayX.write(bool on)
-Detail: Switch relay on or off
+Detail: Switch relay on or off  
 Value: [false : true]
 
-### Example:
+# Example:
 ```C++
 #include <Totem.h>
 
