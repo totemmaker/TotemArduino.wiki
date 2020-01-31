@@ -9,8 +9,8 @@ Detail: 2 channels relay module to control high power electronics.
 # API
 X - channel letter (A or B)
 ## RelayX.write(bool on)
-Detail: Switch relay on or off  
-Value: [false : true]
+Switch relay on or off  
+> Value: [false : true]
 
 # Example:
 ```C++
