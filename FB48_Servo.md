@@ -10,11 +10,11 @@ Detail: 3 channel servo motors control module.
 # API
 X - channel letter (A, B, C)
 ## ServoX.write(int angle)
-Detail: Possition servo motor to provided angle.  
-Value: [-100 : 100]  
--100 = Angle 0   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 = Angle 90  
-&nbsp;&nbsp;100 = Angle 180  
+Possition servo motor to provided angle.  
+> Value: [-100 : 100]  
+> -100 = Angle 0   
+> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 = Angle 90  
+> &nbsp;&nbsp;100 = Angle 180  
 
 # Example:
 ```C++
