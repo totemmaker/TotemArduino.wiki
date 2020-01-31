@@ -3,8 +3,8 @@ Module: Slider
 Detail: Linear potentiometer returning value from 0 to 100
 # API
 ## int read()
-Detail: Returns potentiometer possition reading  
-Value: [0 : 100]
+Returns potentiometer possition reading  
+> Value: [0 : 100]
 
 # Example:
 ```C++
