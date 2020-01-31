@@ -3,7 +3,9 @@ In order to control specific module in Totem Bus - declare module class and acce
 [More about TotemBus](https://totemmaker.net/blog/totembus-mqtt-in-totem-2/)
 ```C++
 #include <Totem.h>
+
 FB00_Example board;
+
 void loop() {
   board.write();
 }
