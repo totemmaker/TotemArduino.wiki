@@ -1,10 +1,10 @@
-Number: 22  
+**Number: 22**  
 Module: Relay  
 Detail: 2 channels relay module to control high power electronics.
 
 ### Channels
-**RelayA**  
-**RelayB**  
+* **RelayA**  
+* **RelayB**  
 
 ## RelayX.write(bool on)
 Detail: Switch relay on or off
