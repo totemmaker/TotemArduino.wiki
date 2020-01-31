@@ -1,14 +1,12 @@
-# FB20_Slider
-
-Number: 20  
+**Number: 20**  
 Module: Slider  
 Detail: Linear potentiometer returning value from 0 to 100
-
+# API
 ## int read()
 Detail: Returns potentiometer possition reading  
 Value: [0 : 100]
 
-### Example:
+# Example:
 ```C++
 #include <Totem.h>
 
