@@ -1,6 +1,6 @@
 **Number: 20**  
 Module: Slider  
-Detail: Linear potentiometer returning value from 0 to 100
+Detail: Linear potentiometer returning value from 0 to 100.
 # API
 ## int read()
 Returns potentiometer possition reading  
