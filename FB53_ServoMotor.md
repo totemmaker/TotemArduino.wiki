@@ -8,7 +8,7 @@ Detail: 2 channel servo and 1 channel DC motor control module.
 * **ServoB**  
 
 # API
-X - channel letter (A, B)
+X - servo channel letter (A, B)
 
 ## MotorA.write(int power)
 Set DC motor power and direction  
@@ -28,7 +28,7 @@ Possition servo motor to provided angle.
 ```C++
 #include <Totem.h>
 
-FB48_Servo servo;
+FB53_ServoMotor servoMotor;
 
 void setup() {
   
@@ -36,17 +36,13 @@ void setup() {
 
 void loop() {
   // Circle servo rotations
-  servo.ServoA.write(-100); // Set ServoA angle 0 degree
-  servo.ServoB.write(0);    // Set ServoB angle 90 degree
-  servo.ServoC.write(100);  // Set ServoC angle 180 degree
+  servoMotor.MotorA.write(-100); // Set MotorA spin backwards at 100% power
+  motorServo.ServoA.write(-100); // Set ServoA angle to 0 degree
+  motorServo.ServoB.write(100);  // Set ServoB angle to 180 degree
   delay(1000);
-  servo.ServoA.write(100);  // Set ServoA angle 180 degree
-  servo.ServoB.write(-100); // Set ServoB angle 0 degree
-  servo.ServoC.write(0);    // Set ServoC angle 90 degree
-  delay(1000);
-  servo.ServoA.write(0);    // Set ServoA angle 90 degree
-  servo.ServoB.write(100);  // Set ServoB angle 180 degree
-  servo.ServoC.write(-100); // Set ServoC angle 0 degree
+  servoMotor.MotorA.write(100);  // Set MotorA spin forward at 100% power
+  motorServo.ServoA.write(100);  // Set ServoA angle to 180 degree
+  motorServo.ServoB.write(-100); // Set ServoB angle to 0 degree
   delay(1000);
 }
 ```
