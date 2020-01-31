@@ -6,6 +6,7 @@ Detail: 2 channels relay module to control high power electronics.
 * **RelayA**  
 * **RelayB**  
 
+# API
 ## RelayX.write(bool on)
 Detail: Switch relay on or off
 Value: [false : true]
