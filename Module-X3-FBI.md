@@ -23,7 +23,7 @@ TotemModule moduleX3fbi(X3_FBI);
 > #### `motorABCD` . `int`,`int`,`int`,`int`
 
 **Description:** Write all motor channels with one command. Ensures that all channels are updated at the same moment.  
-**Value:** Percentage of power 0-100%. Negaltive value will spin backwards.
+**Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorABCD", 100, 50, 0, -100); // Write channels A, B, C, D
 ```
@@ -31,7 +31,7 @@ moduleX3fbi.write("motorABCD", 100, 50, 0, -100); // Write channels A, B, C, D
 > #### `motorA` . `int`
 
 **Description:** Write motor A channel power.  
-**Value:** Percentage of power 0-100%. Negaltive value will spin backwards.
+**Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorA", 100); // Write channel A
 ```
@@ -39,7 +39,7 @@ moduleX3fbi.write("motorA", 100); // Write channel A
 > #### `motorB` . `int`
 
 **Description:** Write motor B channel power.  
-**Value:** Percentage of power 0-100%. Negaltive value will spin backwards.
+**Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorB", 100); // Write channel B
 ```
@@ -47,7 +47,7 @@ moduleX3fbi.write("motorB", 100); // Write channel B
 > #### `motorC` . `int`
 
 **Description:** Write motor C channel power.  
-**Value:** Percentage of power 0-100%. Negaltive value will spin backwards.
+**Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorC", 100); // Write channel C
 ```
@@ -55,7 +55,7 @@ moduleX3fbi.write("motorC", 100); // Write channel C
 > #### `motorD` . `int`
 
 **Description:** Write motor D channel power.  
-**Value:** Percentage of power 0-100%. Negaltive value will spin backwards.
+**Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorD", 100); // Write channel D
 ```
