@@ -11,13 +11,13 @@ void setup() {
 | Result | Function | Parameter | Description |
 | :----- | :------- | :-------- | :---------- |
 | _none_ | [begin()](#begin) | _none_ | Initialize interface |
-| [`TotemRobot`](../class-TotemRobot) | [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) | `foundFunction` | Find available to connect robots |
+| [`TotemRobot`](class-TotemRobot) | [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) | `foundFunction` | Find available to connect robots |
 | _none_ | [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockfoundfunction) | `foundFunction` | Find available to connect robots |
 | `bool` | [isFinding()](#bool-isfinding) | _none_ | Check if find process ongoing |
 | _none_ | [stopFind()](#stopFind) | _none_ | Stop find process |
 | `int` | [getConnectedCount()](#int-getconnectedcount) | _none_ | Get active connections count |
-| [`TotemRobot`](../class-TotemRobot) | [getConnectedLast()](#totemrobot-getconnectedlast) | _none_ | Get last connected robot |
-| [`TotemRobot[]`](../class-TotemRobot) | [getConnectedList()](#totemrobot-getconnectedlist) | _none_ | Get active connections list |
+| [`TotemRobot`](class-TotemRobot) | [getConnectedLast()](#totemrobot-getconnectedlast) | _none_ | Get last connected robot |
+| [`TotemRobot[]`](class-TotemRobot) | [getConnectedList()](#totemrobot-getconnectedlist) | _none_ | Get active connections list |
 
 ## Example
 ```cpp
@@ -66,7 +66,7 @@ void setup() {
 }
 ```
 ***
-> #### [`TotemRobot`](../class-TotemRobot) findRobot() | [`TotemRobot`](../class-TotemRobot) findRobot(`foundFunction`)
+> #### [`TotemRobot`](class-TotemRobot) findRobot() | [`TotemRobot`](class-TotemRobot) findRobot(`foundFunction`)
 
 **Description:** Start searching for available Totem robots over Bluetooth Low Energy. This function will block until connection to any robot will be established.  
 After connection is established, this process will be stopped. Additionally it can be stopped with call to [stopFind()](#stopFind).  
@@ -126,9 +126,9 @@ void function() {
 }
 ```
 ***
-> #### [`TotemRobot`](../class-TotemRobot) getConnectedLast()
+> #### [`TotemRobot`](class-TotemRobot) getConnectedLast()
 
-**Description:** Returns last connected [`TotemRobot`](../class-TotemRobot) object.
+**Description:** Returns last connected [`TotemRobot`](class-TotemRobot) object.
 ```cpp
 void function() {
   TotemRobot *robot = getConnectedLast();
@@ -137,9 +137,9 @@ void function() {
 }
 ```
 ***
-> #### [`TotemRobot[]`](../class-TotemRobot) getConnectedList()
+> #### [`TotemRobot[]`](class-TotemRobot) getConnectedList()
 
-**Description:** Returns list of connected [`TotemRobot`](../class-TotemRobot) objects.
+**Description:** Returns list of connected [`TotemRobot`](class-TotemRobot) objects.
 ```cpp
 void function() {
   for (auto robot : getConnectedList()) {
