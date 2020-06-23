@@ -3,17 +3,17 @@
 ## Commands
 > **All commands are case sensitive!**
 
-| Result | Function | Parameter | Description |
-| :----- | :------- | :-------- | :---------- |
-| `String` | [getName()](#string-getname) | _none_ | Get robot name |
-| `String` | [getAddress()](#string-getaddress) | _none_ | Get robot MAC address |
-| `int` | [getModel()](#int-getmodel) | _none_ | Get robot Totem model number |
-| `int` | [getColor()](#int-getcolor) | _none_ | Get robot appearance color |
-| `bool` | [isConnected()](#bool-isconnected) | _none_ | Check if connection is active |
-| _none_ | [connect()](#connect) | _none_ | Connect to robot |
-| _none_ | [disconnect()](#disconnect) | _none_ | Disconnect from robot |
-| _none_ | [attach()](#attachtotemmodule) | `TotemModule` | Attach module to connection |
-| _none_ | [detach()](#detachtotemmodule) | `TotemModule` | Detach module from connection |
+| Result | Function | Description |
+| :----- | :------- | :---------- |
+| `String` | [getName()](#string-getname) | Get robot name |
+| `String` | [getAddress()](#string-getaddress) | Get robot MAC address |
+| `int` | [getModel()](#int-getmodel) | Get robot Totem model number |
+| `int` | [getColor()](#int-getcolor) | Get robot appearance color |
+| `bool` | [isConnected()](#bool-isconnected) | Check if connection is active |
+| _none_ | [connect()](#connect) | Connect to robot |
+| _none_ | [disconnect()](#disconnect) | Disconnect from robot |
+| _none_ | [attach](#attachtotemmodule)([`TotemModule`](class-TotemModule)) | Attach module to connection |
+| _none_ | [detach](#detachtotemmodule)([`TotemModule`](class-TotemModule)) | Detach module from connection |
 
 ## Description
 ***
@@ -32,7 +32,7 @@ void setup() {
 > #### `String` getAddress()
 
 **Description:** Get robot Bluetooth MAC address (example: "00:11:22:33:44:55"). Each robot has unique address.  
-**Result:** String containing robot Bluetooth address
+**Result:** String containing robot Bluetooth address.
 ```cpp
 void setup() {
   TotemRobot *robot = Totem.BLE.findRobot();
@@ -43,7 +43,7 @@ void setup() {
 ***
 > #### `int` getModel()
 
-**Description:** Get robot Totem model number. Each one has assigned unique number to tell apart what Totem product is used with particular controller.
+**Description:** Get robot Totem model number. Each one has assigned unique number to tell apart what Totem product is used with particular controller.  
 **Result:** Totem robot model number.
 ```cpp
 void setup() {
@@ -55,7 +55,7 @@ void setup() {
 ***
 > #### `int` getColor()
 
-**Description:** Get robot appearance color. Each robot can have different color to tell then apart easier. Also this color can be used for on board RGB LEDs.
+**Description:** Get robot appearance color. Each robot can have different color to tell then apart easier. Also this color can be used for on board RGB LEDs.  
 **Result:** 16bit High color encoding.
 ```cpp
 void setup() {
@@ -98,10 +98,10 @@ void function() {
 }
 ```
 ***
-> #### attach(`TotemModule`)
+> #### attach([`TotemModule`](class-TotemModule))
 
-**Description:** Attach selected TotemModule to active Bluetooth Low Energy connection.  
-All initialized modules are automatically attached to active connection. This is required if connecting to more than one robot at the same time and to use separate TotemModule objects in multiple connections.
+**Description:** Attach selected [`TotemModule`](class-TotemModule) to active Bluetooth Low Energy connection.  
+All initialized modules are automatically attached to active connection. This is required if connecting to more than one robot at the same time and to use separate [`TotemModule`](class-TotemModule) objects in multiple connections.
 ```cpp
 TotemModule module(53);
 void function() {
@@ -110,9 +110,9 @@ void function() {
 }
 ```
 ***
-> #### detach(`TotemModule`)
+> #### detach([`TotemModule`](class-TotemModule))
 
-**Description:** Detach selected TotemModule from active Bluetooth Low Energy connection.  
+**Description:** Detach selected [`TotemModule`](class-TotemModule) from active Bluetooth Low Energy connection.  
 ```cpp
 TotemModule module(53);
 void function() {
