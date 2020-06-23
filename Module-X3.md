@@ -9,14 +9,14 @@ TotemModule moduleX3(X3);
 
 | Command | Parameter | Description |
 | :------ | :-------- | :---------- |
-| [name](#name--string) | `string` | Set robot name |
+| [robot/name](#robotname--string) | `string` | Set/Get robot name |
 
 ## Description
 ***
-> #### `name` . `string`
+> #### `robot/name` . `string`
 
 **Description:** Set Robot name that will be visible in Connect menu.  
 **Value:** Any string value up to 30 bytes max.
 ```cpp
-moduleX3.write("name", "TotemMaker"); // Write robot name
+moduleX3.write("robot/name", "TotemMaker"); // Write robot name
 ```
