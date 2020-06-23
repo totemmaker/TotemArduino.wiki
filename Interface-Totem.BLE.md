@@ -8,29 +8,29 @@ void setup() {
 ## Commands
 > **All commands are case sensitive!**
 
-| Result | Function | Parameter | Description |
-| :----- | :------- | :-------- | :---------- |
-| _none_ | [begin()](#begin) | _none_ | Initialize interface |
-| [`TotemRobot`](class-TotemRobot) | [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) | `foundFunction` | Find available to connect robots |
-| _none_ | [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockfoundfunction) | `foundFunction` | Find available to connect robots |
-| `bool` | [isFinding()](#bool-isfinding) | _none_ | Check if find process ongoing |
-| _none_ | [stopFind()](#stopFind) | _none_ | Stop find process |
-| `int` | [getConnectedCount()](#int-getconnectedcount) | _none_ | Get active connections count |
-| [`TotemRobot`](class-TotemRobot) | [getConnectedLast()](#totemrobot-getconnectedlast) | _none_ | Get last connected robot |
-| [`TotemRobot[]`](class-TotemRobot) | [getConnectedList()](#totemrobot-getconnectedlist) | _none_ | Get active connections list |
+| Result | Function | Description |
+| :----- | :------- | :---------- |
+| _none_ | [begin()](#begin) | Initialize interface |
+| [`TotemRobot`](class-TotemRobot) | [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) | Find available to connect robots |
+| _none_ | [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockfoundfunction) | Find available to connect robots |
+| `bool` | [isFinding()](#bool-isfinding) | Check if find process ongoing |
+| _none_ | [stopFind()](#stopFind) | Stop find process |
+| `int` | [getConnectedCount()](#int-getconnectedcount) | Get active connections count |
+| [`TotemRobot`](class-TotemRobot) | [getConnectedLast()](#totemrobot-getconnectedlast) | Get last connected robot |
+| [`TotemRobot[]`](class-TotemRobot) | [getConnectedList()](#totemrobot-getconnectedlist) | Get active connections list |
 
 ## Example
 ```cpp
 #include <Totem.h>
 
-TotemMinitrooper mini;
+TotemMiniTrooper mini;
 
 void onFoundRobot(TotemRobot *robot) { // Function that will list all discovered Totem robots
   // Check each found robot and connect to only whose name is "MyRobot".
   if (robot->getName().compareTo("MyRobot") == 0) {
     // Start BLE connection to selected robot.
     if (robot->connect())
-      Serial.println("Robot connected"):
+      Serial.println("Robot connected");
     else
       Serial.println("Robot connection failed");
     // After successfully connected, findRobot() will unblock and application proceeds.
@@ -72,7 +72,7 @@ void setup() {
 After connection is established, this process will be stopped. Additionally it can be stopped with call to [stopFind()](#stopFind).  
 **Parameters:**  
 `no parameter` - automatically connect to first discovered Totem robot.  
-`foundFunction` - all discovered result will be passed to specified function. After calling connect() on received result - this function will be unblocked.  
+`foundFunction` - all discovered result will be passed to specified function. After calling [connect()](class-TotemRobot#connect) on received result - this function will be unblocked.  
 ```cpp
 void function() {
   Totem.BLE.findRobot(); // Automatically connect to first discovered Totem robot
@@ -83,10 +83,10 @@ void function() {
 > #### findRobotNoBlock() | findRobotNoBlock(`foundFunction`)
 
 **Description:** Start searching for available Totem robots over Bluetooth Low Energy. This function does not block main program execution. All connection process will be done in background.  
-After connection is established, this process will be stopped. Additionally it can be stopped with call to [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction).  
+After connection is established, this process will be stopped. Additionally it can be stopped with call to [stopFind()](#stopFind).  
 **Parameters:**  
 `no parameter` - automatically connect to first discovered Totem robot.  
-`foundFunction` - all discovered result will be passed to specified function. After calling connect() on received result - this function will be unblocked.  
+`foundFunction` - all discovered result will be passed to specified function. After calling [connect()](class-TotemRobot#connect) on received result - this function will be unblocked.  
 ```cpp
 void function() {
   Totem.BLE.findRobotNoBlock(); // Automatically connect to first discovered Totem robot
@@ -97,7 +97,7 @@ void function() {
 > #### `bool` isFinding()
 
 **Description:** Tells if [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) or [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockfoundfunction) was called and process is ongoing.  
-**Result:** true if findRobot() process is active
+**Result:** true if process is active
 ```cpp
 void function() {
   if (Totem.BLE.isFinding())
