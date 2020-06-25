@@ -1,26 +1,34 @@
-This library works by communicating with TotemBus controller module and sending commands from Arduino code.  
-In order to control specific module in Totem Bus - declare module class and access it's methods.  
-[More about TotemBus](https://totemmaker.net/blog/totembus-mqtt-in-totem-2/)
-```C++
+## Introduction
+This library is designed to easily interact with Totem product lineup. With provided simple API (Application Programming Interface), user can connect to a robot for controlling individual modules on it. Each module has different capabilities (motor control, sensors, etc..) and by combining variety of them - user can build sophisticated robots with a lot of programmable functionality.
+
+## TotemBUS
+
+TotemBUS is our implemented communication protocol to join Totem modules into one CAN bus network and control their individual functionality. It's designed for controlling large modular systems, but also allows to interact with basic robots without a hassle. The key factors are fast response and easy integration with multiple development platforms.  
+Some modules provides ability to access this network of connected modules over Bluetooth Low Energy and communicate from mobile phones or other supported devices. Also, some modules are on-board programmable and provides direct access to TotemBUS. To see the list of supported Totem modules and their capabilities - look for `Module ...` in the Pages list on the right. More of them are coming.
+
+## Interfaces
+
+Library is designed to support multiple ways to connect TotemBUS network. The preferred way is to use [Bluetooth Low Energy interface](Interface-Totem.BLE) as it's accessible from most devices and development platforms. To see all supported interfaces - look for `Interface ...` in the Pages list on the right. More of them are coming.
+
+## Example
+
+An example of bare minimum code required to connect a Totem robot and send a command to it:
+```cpp
+// Include Totem Library
 #include <Totem.h>
-
-FB00_Example board;
-
+// Declare Totem X3-FBI module
+TotemModule module(X3_FBI);
+// Arduino initialization function
+void setup() {
+  Totem.BLE.begin(); // Start Bluetooth Low Energy interface
+  Totem.BLE.findRobot(); // Wait until connected to first found Totem robot
+}
+// Arduino infinite loop function
 void loop() {
-  board.write();
+  module.write("motorA", 100); // Set motor A channel to 100% power
+  delay(1000); // Wait 1 second
+  module.write("motorA", 0); // Stop motor on A channel
+  delay(1000); // Wait 1 second
 }
 ```
-## Board name format:
-> [FB][00]_[Name]  
-> FB - Function Board  
-> 00 - Function board number printed on PCB  
-> Name - Name implying what this module does  
-
-
-Reference manual for Totem function board modules:
-
-* [FB20_Slider](https://github.com/totemmaker/TotemArduino/wiki/FB20_Slider)
-* [FB22_Relay](https://github.com/totemmaker/TotemArduino/wiki/FB22_Relay)
-* [FB48_Servo](https://github.com/totemmaker/TotemArduino/wiki/FB48_Servo)
-* [FB53_ServoMotor](https://github.com/totemmaker/TotemArduino/wiki/FB53_ServoMotor)
-* [FB61_MotorServo](https://github.com/totemmaker/TotemArduino/wiki/FB61_MotorServo)
+By declaring multiple modules and commands, more entertaining things can be done. Also, there is an extended API for advanced programming.
