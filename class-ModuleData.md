@@ -11,7 +11,7 @@
 ## Example
 ```cpp
 #include <Totem.h>
-// Declare that we are willing to communicate with X3 FBI module
+// Declare that we are willing to communicate with X3-FBI module
 TotemModule module(X3_FBI);
 // Receiver function for result of read() function
 void onModuleData(ModuleData data) {
@@ -22,7 +22,7 @@ void onModuleData(ModuleData data) {
     Serial.println(name); // Prints: 'robot/name' is Totem Robot
   }
   else if (data.is("robot/model")) { // robot/model received
-    Serail.print("Value of 'robot/model': ");
+    Serial.print("Value of 'robot/model': ");
     Serial.println(data.get()); // Prints: Value of 'robot/model': 4
   }
 }
@@ -33,8 +33,8 @@ void setup() {
   Totem.BLE.findRobot(); // Start searching over BLE. This function will block until connected to any 
                          // Totem robot. After connection is successful, setup() will continue.
   module.attachOnData(onModuleData); // Register module read() data receiver function
-  module.read("robot/name"); // Read robot/name from module X3_FBI. Result will be passed to onModuleData
-  module.read("robot/model"); // Read robot/model from module X3_FBI. Result will be passed to onModuleData
+  module.read("robot/name"); // Read robot/name from module X3-FBI. Result will be passed to onModuleData
+  module.read("robot/model"); // Read robot/model from module X3-FBI. Result will be passed to onModuleData
 }
 // Arduino loop function
 void loop() {
@@ -47,11 +47,11 @@ void loop() {
 > #### `bool` is(`command`)
 
 **Description:** Check if received data is from specified `command`.  
-**Result:** True if `command` match.
+**Result:** True if `command` and result command match.
 ```cpp
 void function() {
   ModuleData data;
-  if (module.read("robot/name", data)) // Read robot name
+  if (module.read("robot/name", data)) // Read robot name. Read result will be stored to "data".
     if (data.is("robot/name"))
       Serial.println("Data came from 'robot/name' command");
 }
@@ -64,7 +64,7 @@ void function() {
 ```cpp
 void function() {
   ModuleData data;
-  if (module.read("robot/model", data)) { // Read robot model
+  if (module.read("robot/model", data)) { // Read robot model. Read result will be stored to "data".
     Serail.print("Value of 'robot/model': ");
     Serial.println(data.get()); // Prints: Value of 'robot/model': 4
   }
@@ -73,14 +73,14 @@ void function() {
 ***
 > #### `bool` get(`array`)
 
-**Description:** Get pointer to data array. In case of printing received data, TotemBUS protocol always adds null terminator at the end of the data, so it's safe to not check the total length.  
+**Description:** Get pointer to data array. In case of printing received data, TotemBUS protocol always adds null terminator at the end of the data, so it's safe not to check the total length.  
 **Result:** Pointer to data array.
 ```cpp
 void function() {
   ModuleData data;
   if (module.read("robot/name", data)) { // Read robot name
     char *name;
-    data.get(name); // Information is written to name variable
+    data.get(name); // Information is pointed to name variable
     Serial.print("'robot/name' is ");
     Serial.println(name); // Prints: 'robot/name' is Totem Robot
   }
@@ -89,7 +89,7 @@ void function() {
 ***
 > #### `bool` get(`array`, `length`)
 
-**Description:** Get pointer to data array and it's length. In case of printing received data, TotemBUS protocol always adds null terminator at the end of the data, so it's safe to not check the total length.  
+**Description:** Get pointer to data array and it's length. In case of printing received data, TotemBUS protocol always adds null terminator at the end of the data, so it's safe not to check the total length.  
 **Result:** Pointer to data array and it's length.
 ```cpp
 void function() {
@@ -97,7 +97,7 @@ void function() {
   if (module.read("robot/name", data)) {// Read robot name
     char *name;
     int length;
-    data.get(name, length); // Information is written to name and length variables
+    data.get(name, length); // Information is pointed to name and length variables
     Serial.print("'robot/name' is ");
     Serial.print(name);
     Serial.print(", length: ");
