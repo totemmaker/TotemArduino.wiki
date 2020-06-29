@@ -36,6 +36,9 @@ void loop() {
 ```
 By declaring multiple modules and commands, more entertaining things can be done. Also, there is an extended API for more advanced programming.
 
+## How it works
+All connected Totem modules listens for traffic on TotemBUS network, which is based on CAN-bus. Each module has it's own number and unique serial. When write() function is called, command string gets encoded to hash value and packed alongside data in TotemBUS protocol message. Then this message is sent over the network and received by module it's addressed for. This network type is connectionless peer-to-peer. If someone wants to get device status on the network - it just sends ping request.
+
 ## Wiki structure
 - `class ...` - library API
 - `Interface ...` - physical interfaces to communicate with TotemBUS
