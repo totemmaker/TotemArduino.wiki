@@ -46,7 +46,7 @@ void setup() {
 ***
 > #### `int` getModel()
 
-**Description:** Get robot Totem model number. Each one can have assigned unique number to tell apart what Totem product is used with particular controller.  
+**Description:** Get robot Totem model number. Each one can have assigned model number to tell apart what Totem product is used with particular controller.  
 **Result:** Totem robot model number.
 ```cpp
 void setup() {
@@ -113,7 +113,8 @@ All initialized modules are automatically attached to active connection. This is
 TotemModule module(53);
 void function() {
   TotemRobot robot = Totem.BLE.getConnectedLast(); // Get last connected robot
-  robot.attach(module); // Assign module 53 object to selected robot connection
+  robot.attach(module); // Assign module 53 object to selected robot connection. 
+                        // "module" now will only control 53 modules that are available in provided "robot" connection.
 }
 ```
 ***
@@ -124,6 +125,7 @@ void function() {
 TotemModule module(53);
 void function() {
   TotemRobot robot = Totem.BLE.getConnectedLast(); // Get last connected robot
-  robot.attach(module); // Assign module 53 object to selected robot connection
+  robot.detach(module); // Detach module 53 object from selected robot connection. 
+                        // "module"' will no longer respond to commands
 }
 ```
