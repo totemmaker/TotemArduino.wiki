@@ -8,8 +8,8 @@ void setup() {
 ## Functions
 | Result | Function | Description |
 | :----- | :------- | :---------- |
-| `String` | [getName()](#string-getname) | Get robot name |
-| `String` | [getAddress()](#string-getaddress) | Get robot MAC address |
+| [`String`](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) | [getName()](#string-getname) | Get robot name |
+| [`String`](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) | [getAddress()](#string-getaddress) | Get robot MAC address |
 | `int` | [getModel()](#int-getmodel) | Get robot Totem model number |
 | `int` | [getColor()](#int-getcolor) | Get robot appearance color |
 | `bool` | [isConnected()](#bool-isconnected) | Check if connection is active |
@@ -20,10 +20,10 @@ void setup() {
 
 ## Description
 ***
-> #### `String` getName()
+> #### [`String`](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) getName()
 
 **Description:** Get robot Bluetooth name.  
-**Result:** String containing robot Bluetooth name.
+**Result:** [`String`](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) containing robot Bluetooth name.
 ```cpp
 void setup() {
   TotemRobot robot = Totem.BLE.findRobot(); // Find and connect a robot
@@ -32,10 +32,10 @@ void setup() {
 }
 ```
 ***
-> #### `String` getAddress()
+> #### [`String`](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) getAddress()
 
 **Description:** Get robot Bluetooth MAC address (example: "00:11:22:33:44:55"). Each robot has unique address.  
-**Result:** String containing robot Bluetooth address.
+**Result:** [`String`](https://www.arduino.cc/reference/en/language/variables/data-types/stringobject/) containing robot Bluetooth address.
 ```cpp
 void setup() {
   TotemRobot robot = Totem.BLE.findRobot(); // Find and connect a robot
