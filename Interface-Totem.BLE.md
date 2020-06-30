@@ -10,8 +10,8 @@ void setup() {
 | Result | Function | Description |
 | :----- | :------- | :---------- |
 | _none_ | [begin()](#begin) | Initialize interface |
-| [`TotemRobot`](class-TotemRobot) | [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) | Find available to connect robots |
-| _none_ | [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockfoundfunction) | Find available to connect robots |
+| [`TotemRobot`](class-TotemRobot) | [findRobot()](#totemrobot-findrobot--totemrobot-findrobotrobotreceiver) | Find available to connect robots |
+| _none_ | [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockrobotreceiver) | Find available to connect robots |
 | `bool` | [isFinding()](#bool-isfinding) | Check if find process is active |
 | _none_ | [stopFind()](#stopFind) | Stop find process |
 | _none_ | [attachOnConnect(`RobotReceiver`)](#attachonconnectrobotreceiver) | Register on robot connected function |
@@ -108,7 +108,7 @@ void function() {
 ***
 > #### `bool` isFinding()
 
-**Description:** Tells if [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) or [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockfoundfunction) was called and process is active.  
+**Description:** Tells if [findRobot()](#totemrobot-findrobot--totemrobot-findrobotrobotreceiver) or [findRobotNoBlock()](#findrobotnoblock--findrobotnoblockrobotreceiver) was called and process is active.  
 **Result:** true if process is active
 ```cpp
 void function() {
@@ -121,7 +121,7 @@ void function() {
 ***
 > #### stopFind()
 
-**Description:** Stop searching for robot and unblock [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction). Only used when required to stop this process manually. After connection, the search process is stopped automatically and calling this function is not required.  
+**Description:** Stop searching for robot and unblock [findRobot()](#totemrobot-findrobot--totemrobot-findrobotrobotreceiver). Only used when required to stop this process manually. After connection, the search process is stopped automatically and calling this function is not required.  
 ```cpp
 void function() {
   Totem.BLE.stopFind(); // Stop searching for robot over Bluetooth Low Energy
@@ -130,7 +130,7 @@ void function() {
 ***
 > #### attachOnConnect(`RobotReceiver`)
 
-**Description:** Register function that will be called when [findRobot()](#totemrobot-findrobot--totemrobot-findrobotfoundfunction) process connects to a robot. This is handy when using non-blocking find process and we don't know when connection is established.  
+**Description:** Register function that will be called when [findRobot()](#totemrobot-findrobot--totemrobot-findrobotrobotreceiver) process connects to a robot. This is handy when using non-blocking find process and we don't know when connection is established.  
 `RobotReceiver` is a user defined function with any name, but must have [`TotemRobot`](class-TotemRobot) as a parameter.  
 **Parameters:**  
 `RobotReceiver` - Will be called on robot connect.  
