@@ -72,10 +72,10 @@ void setup() {
 
 **Description:** Start searching for available Totem robots over Bluetooth Low Energy. This function will block until connection to any robot is established.  
 On successful connection find process will be stopped. Additionally it can be stopped with call to [stopFind()](#stopFind).  
-`RobotReceiver` is a user defined function with any name, but must have [`TotemRobot`](class-TotemRobot) as a parameter. It will receive all found Totem robots and by calling [connect()](class-TotemRobot#connect) user can decide which robot to select.   
+`RobotReceiver` is a user defined function with any name, but must have [`TotemRobot`](class-TotemRobot) as a parameter. It will receive all found Totem robots and by calling [connect()](class-TotemRobot#bool-connect) user can decide which robot to select.   
 **Parameters:**  
 `no parameter` - automatically connect to first discovered Totem robot.  
-`RobotReceiver` - all discovered result will be passed to specified function. After calling [connect()](class-TotemRobot#connect) on received result - this function will be unblocked.  
+`RobotReceiver` - all discovered result will be passed to specified function. After calling [connect()](class-TotemRobot#bool-connect) on received result - this function will be unblocked.  
 ```cpp
 void onFoundRobot(TotemRobot robot) {
   // Totem robot discovered
@@ -91,10 +91,10 @@ void function() {
 
 **Description:** Start searching for available Totem robots over Bluetooth Low Energy. This function does not block main program execution. All connection process will be done in background.  
 After connection is established, this process will be stopped. Additionally it can be stopped with call to [stopFind()](#stopFind).  
-`RobotReceiver` is a user defined function with any name, but must have [`TotemRobot`](class-TotemRobot) as a parameter. It will receive all found Totem robots and by calling [connect()](class-TotemRobot#connect) user can decide which robot to select.   
+`RobotReceiver` is a user defined function with any name, but must have [`TotemRobot`](class-TotemRobot) as a parameter. It will receive all found Totem robots and by calling [connect()](class-TotemRobot#bool-connect) user can decide which robot to select.   
 **Parameters:**  
 `no parameter` - automatically connect to first discovered Totem robot.  
-`RobotReceiver` - all discovered result will be passed to specified function. After calling [connect()](class-TotemRobot#connect) on received result - this function will be unblocked.  
+`RobotReceiver` - all discovered result will be passed to specified function. After calling [connect()](class-TotemRobot#bool-connect) on received result - this function will be unblocked.  
 ```cpp
 void onFoundRobot(TotemRobot robot) {
   // Totem robot discovered
