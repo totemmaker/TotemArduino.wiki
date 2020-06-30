@@ -18,14 +18,14 @@ TotemModule moduleX3fbi(X3_FBI);
 | [servoB](#servob--int) | `int` | Set servo output B angle |
 | [leds](#leds--int) | `int` | Set module individual LEDs |
 | [robot/name](#robotname--string) | `string` | Set/Get robot name |
-| [robot/type](#robottype--int) | `int` | Set/Get Totem robot model |
+| [robot/model](#robotmodel--int) | `int` | Set/Get Totem robot model |
 | [robot/color](#robotcolor--int) | `int` | Set/Get robot color |
 
 ## Description
 ***
 > #### `motorABCD` . `int`,`int`,`int`,`int`
 
-**Description:** Write all motor channels with one command. Ensures that all channels are updated at the same moment.  
+**Description:** Set all motor channels with one command. Ensures that all channels are updated at the same moment.  
 **Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorABCD", 100, 50, 0, -100); // Write channels A, B, C, D
@@ -33,7 +33,7 @@ moduleX3fbi.write("motorABCD", 100, 50, 0, -100); // Write channels A, B, C, D
 ***
 > #### `motorA` . `int`
 
-**Description:** Write motor A channel power.  
+**Description:** Set motor A channel power.  
 **Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorA", 100); // Write channel A
@@ -41,7 +41,7 @@ moduleX3fbi.write("motorA", 100); // Write channel A
 ***
 > #### `motorB` . `int`
 
-**Description:** Write motor B channel power.  
+**Description:** Set motor B channel power.  
 **Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorB", 100); // Write channel B
@@ -49,7 +49,7 @@ moduleX3fbi.write("motorB", 100); // Write channel B
 ***
 > #### `motorC` . `int`
 
-**Description:** Write motor C channel power.  
+**Description:** Set motor C channel power.  
 **Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorC", 100); // Write channel C
@@ -57,7 +57,7 @@ moduleX3fbi.write("motorC", 100); // Write channel C
 ***
 > #### `motorD` . `int`
 
-**Description:** Write motor D channel power.  
+**Description:** Set motor D channel power.  
 **Value:** Percentage of power 0-100%. Negative value will spin backwards.
 ```cpp
 moduleX3fbi.write("motorD", 100); // Write channel D
@@ -65,7 +65,7 @@ moduleX3fbi.write("motorD", 100); // Write channel D
 ***
 > #### `servoA` . `int`
 
-**Description:** Write servo A channel position.  
+**Description:** Set servo A channel position.  
 **Value:** Position of servo angle. Value from -100 to 100. It maps to 0° to 180°. 0 equals 90°.
 ```cpp
 moduleX3fbi.write("servoA", 0); // Write channel A
@@ -73,7 +73,7 @@ moduleX3fbi.write("servoA", 0); // Write channel A
 ***
 > #### `servoB` . `int`
 
-**Description:** Write servo B channel position.  
+**Description:** Set servo B channel position.  
 **Value:** Position of servo angle. Value from -100 to 100. It maps to 0° to 180°. 0 equals 90°.
 ```cpp
 moduleX3fbi.write("servoB", 0); // Write channel B
@@ -95,13 +95,13 @@ moduleX3fbi.write("leds", 0b110011110011); // Set led bar to: on|on|off|off|on|o
 moduleX3fbi.write("robot/name", "TotemMaker"); // Write robot name
 ```
 ***
-> #### `robot/type` . `int`
+> #### `robot/model` . `int`
 
-**Description:** Set/Get Totem robot type (MiniTrooper, Truck, ...).  
-This is used to easier recognize robot model we are connecting to. By default it's 0 (Undefined). User must set this manually. Also, it's available before connection to devices is established.  
-**Value:** Number of Totem robot type.
+**Description:** Set/Get Totem robot model (MiniTrooper, Truck, ...).  
+This is used to easier recognize robot we are connecting to. By default it's 0 (Undefined). User must set this manually. Also, it's available before connection to device is made.  
+**Value:** Number of Totem robot model.
 ```cpp
-moduleX3fbi.write("robot/type", 1); // Set robot type to MiniTrooper
+moduleX3fbi.write("robot/model", 1); // Write robot model to MiniTrooper
 ```
 ***
 > #### `robot/color` . `int`
@@ -110,5 +110,5 @@ moduleX3fbi.write("robot/type", 1); // Set robot type to MiniTrooper
 This is used to easier recognize robot appearance by it's color. It may be displayed inside mobile application or on-board RGB LED.  
 **Value:** 16bit high color encoding.
 ```cpp
-moduleX3fbi.write("robot/color", 0x041F); // Set robot color to blue
+moduleX3fbi.write("robot/color", 0x041F); // Write robot color to blue
 ```
