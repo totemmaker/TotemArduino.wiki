@@ -1,6 +1,6 @@
 > Module with Bluetooth and TotemBUS connectivity. Used to join other Totem modules.
 
-#### Module number: 3 (or alias X3)
+#### Module number: 03 (or alias X3)
 ```cpp
 TotemModule moduleX3(X3);
 ```
