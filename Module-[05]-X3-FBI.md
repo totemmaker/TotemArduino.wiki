@@ -1,6 +1,6 @@
 > Integrated controller module with Bluetooth connectivity, 4 DC motor channels and 2 servo channels.
 
-#### Module number: 58 (or alias X3_FBI)
+#### Module number: 05 (or alias X3_FBI)
 ```cpp
 TotemModule moduleX3fbi(X3_FBI);
 ```
